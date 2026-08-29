@@ -1,22 +1,27 @@
-import { Cairo } from "next/font/google";
-import "./globals.css";
-import { ReactNode } from "react";
+import type { Metadata, Viewport } from "next";
+import Providers from "./providers";
+import "@/index.css";
 
-const cairo = Cairo({ subsets: ["arabic", "latin"] });
-
-export const metadata = {
-  title: "تحصيل الاوردرات",
-  description: "Dashboard for tracking delivery orders",
+export const metadata: Metadata = {
+  title: "نظام تحصيل التوصيلات",
+  description: "لوحة تحصيل التوصيلات والحسابات",
 };
 
-interface RootLayoutProps {
-  children: ReactNode;
-}
+export const viewport: Viewport = {
+  themeColor: "#123C3A",
+};
 
-export default function RootLayout({ children }: RootLayoutProps) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" className={cairo.className}>
-      <body className="bg-gray-50">{children}</body>
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+      </head>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
